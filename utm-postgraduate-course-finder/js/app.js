@@ -20,7 +20,7 @@ function showToast(message) {
 }
 
 // Load JSON data
-fetch('data/programmes.json')
+fetch('/utm-postgraduate-course-finder/data/programmes.json')
   .then((res) => {
     if (!res.ok) throw new Error('HTTP ' + res.status);
     return res.json();
