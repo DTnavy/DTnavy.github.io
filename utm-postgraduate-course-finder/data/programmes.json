@@ -1,0 +1,162 @@
+[
+  {
+    "id": 1,
+    "name": "Master of Software Engineering",
+    "faculty": "Faculty of Computing",
+    "group": "Computing",
+    "level": "Master",
+    "mode": "Coursework",
+    "delivery": [
+      "Mainstream",
+      "Weekend"
+    ],
+    "duration": "1.5 - 3 years",
+    "credits": "40 credits",
+    "fee": 15320,
+    "rule": "general",
+    "apel": false,
+    "research": false,
+    "viva": 1500,
+    "overview": "Covers software architecture, requirements engineering, quality assurance, and agile project management with a Master's project."
+  },
+  {
+    "id": 2,
+    "name": "MSc Business Intelligence & Analytics",
+    "faculty": "Faculty of Artificial Intelligence",
+    "group": "Computing",
+    "level": "Master",
+    "mode": "Coursework",
+    "delivery": [
+      "Mainstream",
+      "Weekend",
+      "ODL"
+    ],
+    "duration": "1.5 - 3 years",
+    "credits": "40 credits",
+    "fee": 15320,
+    "feeOdl": 19600,
+    "rule": "general",
+    "apel": false,
+    "research": false,
+    "viva": 1500,
+    "overview": "Focuses on data mining, predictive analytics, big data management, and business intelligence decision systems. Available via flexible Weekend and 100% ODL modes."
+  },
+  {
+    "id": 3,
+    "name": "MSc Sustainable Infrastructure",
+    "faculty": "Faculty of Civil Engineering",
+    "group": "Engineering",
+    "level": "Master",
+    "mode": "Mixed Mode",
+    "delivery": [
+      "Mainstream"
+    ],
+    "duration": "2 - 4 years",
+    "credits": "42 credits (21 coursework + 21 research)",
+    "fee": 20470,
+    "rule": "general",
+    "apel": false,
+    "research": true,
+    "viva": 1500,
+    "overview": "Combines sustainable urban infrastructure design, environmental assessment, and a supervised engineering dissertation."
+  },
+  {
+    "id": 4,
+    "name": "MSc Systems Engineering",
+    "faculty": "MJIIT",
+    "group": "Engineering",
+    "level": "Master",
+    "mode": "Mixed Mode",
+    "delivery": [
+      "Mainstream"
+    ],
+    "duration": "2 - 4 years",
+    "credits": "42 credits (21 coursework + 21 research)",
+    "fee": 17170,
+    "rule": "general",
+    "apel": false,
+    "research": true,
+    "viva": 1500,
+    "overview": "Interdisciplinary engineering programme at Malaysia-Japan International Institute of Technology integrating complex systems design and applied research."
+  },
+  {
+    "id": 5,
+    "name": "MSc Engineering Business Management",
+    "faculty": "Faculty of Mechanical Engineering",
+    "group": "Engineering",
+    "level": "Master",
+    "mode": "Coursework",
+    "delivery": [
+      "Mainstream",
+      "Weekend"
+    ],
+    "duration": "1.5 - 3 years",
+    "credits": "40 credits",
+    "fee": 22620,
+    "rule": "general",
+    "apel": false,
+    "research": false,
+    "viva": 1500,
+    "overview": "Bridges technical engineering operations with strategic management, supply chain leadership, and financial decision-making for engineers."
+  },
+  {
+    "id": 6,
+    "name": "Doctor of Engineering (EngD)",
+    "faculty": "Faculty of Civil Engineering",
+    "group": "Engineering",
+    "level": "Doctoral",
+    "mode": "Research",
+    "delivery": [
+      "Mainstream"
+    ],
+    "duration": "3 - 6 years",
+    "credits": "Thesis-based",
+    "fee": 32320,
+    "rule": "general",
+    "apel": false,
+    "research": true,
+    "viva": 2500,
+    "overview": "Industry-oriented doctoral programme focusing on high-impact applied engineering research and innovation under faculty supervision."
+  },
+  {
+    "id": 7,
+    "name": "Master of Business Administration (MBA)",
+    "faculty": "AHIBS",
+    "group": "Management",
+    "level": "Master",
+    "mode": "Coursework",
+    "delivery": [
+      "Weekend",
+      "ODL",
+      "Mainstream"
+    ],
+    "duration": "1.5 - 4 years",
+    "credits": "45 credits",
+    "fee": 22270,
+    "feeOdl": 25500,
+    "rule": "mba",
+    "apel": true,
+    "research": false,
+    "viva": 1500,
+    "overview": "AACSB-accredited management programme at Azman Hashim International Business School with elective tracks (e.g., Business Analytics, Strategic Management) and APEL.A/C pathways."
+  },
+  {
+    "id": 8,
+    "name": "Doctor of Business Administration (DBA)",
+    "faculty": "AHIBS",
+    "group": "Management",
+    "level": "Doctoral",
+    "mode": "Mixed Mode",
+    "delivery": [
+      "Weekend"
+    ],
+    "duration": "3 - 6 years",
+    "credits": "Coursework + Doctoral Thesis",
+    "fee": 49270,
+    "rule": "general",
+    "apel": false,
+    "research": true,
+    "viva": 2500,
+    "overview": "Executive doctoral programme designed for senior managers and leaders seeking to solve complex business challenges through rigorous applied research."
+  }
+]
