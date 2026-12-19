@@ -1,325 +1,756 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UTM Postgraduate Course Finder</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="/utm-postgraduate-course-finder/images/asset1.png?v=3">
-  <link rel="stylesheet" href="/utm-postgraduate-course-finder/css/style.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UTM Postgraduate Course Finder</title>
+    <meta
+      name="description"
+      content="Interactive Malaysian postgraduate course finder, comparison matrix, eligibility and fee calculator, and pre-application checklist for Universiti Teknologi Malaysia (UTM)."
+    />
+    <meta property="og:title" content="UTM Postgraduate Course Finder" />
+    <meta
+      property="og:description"
+      content="Interactive Malaysian postgraduate course finder, comparison matrix, eligibility and fee calculator, and pre-application checklist for Universiti Teknologi Malaysia (UTM)."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- Header Navigation -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#" class="brand" aria-label="UTM Admission Postgraduate Course Finder Home">
-        <span class="brand-logo-wrap">
-          <img src="/utm-postgraduate-course-finder/images/LOGO-ADMISSION.png" alt="UTM Admission" class="brand-logo">
-        </span>
-        <span class="brand-text">
-          <strong>Postgraduate Course Finder</strong>
-          <small>Malaysian Applicants</small>
-        </span>
-      </a>
+    <!-- Top Navigation Bar (3-Zone Contract) -->
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a href="#stage-discovery" class="brand-wordmark">
+          <span class="brand-logo-wrap">
+            <img
+              src="https://www.utm.my/wp-content/uploads/2022/10/LOGO-UTM.png"
+              alt="Universiti Teknologi Malaysia (UTM) official logo"
+              class="brand-logo-img"
+              id="utm-header-logo"
+              referrerpolicy="no-referrer"
+            />
+            <span class="brand-logo-fallback" id="utm-logo-fallback" hidden>UTM</span>
+          </span>
+          <span class="brand-title-text">UTM Postgraduate Course Finder</span>
+        </a>
 
-      <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
+        <button
+          type="button"
+          class="mobile-nav-toggle"
+          id="mobile-nav-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Toggle navigation menu"
+        >
+          Menu
+        </button>
 
-      <nav id="main-nav" class="main-nav" aria-label="Primary Navigation">
-        <a href="#guide">Study Modes</a>
-        <a href="#finder">Find Programme</a>
-        <a href="#eligibility">Eligibility &amp; Fees</a>
-        <a href="#checklist">Checklist</a>
-      </nav>
-    </div>
-  </header>
+        <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+          <a href="#stage-discovery" class="nav-link">Overview</a>
+          <a href="#stage-search" class="nav-link">Find Courses</a>
+          <a href="#stage-compare" class="nav-link">Compare</a>
+          <a href="#stage-eligibility" class="nav-link">Eligibility &amp; Fees</a>
+          <a href="#stage-apply" class="nav-link">Apply</a>
+        </nav>
 
-  <!-- Intake Announcement Banner -->
-  <div id="banner" class="intake-banner" role="region" aria-label="Intake Announcement"></div>
-
-  <!-- Stage 1: Hero & Quick Search -->
-  <section class="hero">
-    <div class="container hero-inner">
-      <span class="hero-pill">SECV 1223 / SECV 2223 Prototype &bull; Computing, Engineering &amp; Management</span>
-      <h1>Find, compare and verify your UTM postgraduate programme</h1>
-      <p class="hero-subtitle">
-        Search across faculties in one place, compare Weekend &amp; ODL options, check your CGPA or APEL eligibility, and prepare your documents before applying via UTM SMARt.
-      </p>
-
-      <form id="hero-search-form" class="hero-search" role="search">
-        <input id="hero-q" type="search" placeholder="Try &ldquo;Software&rdquo;, &ldquo;MBA&rdquo;, &ldquo;Analytics&rdquo;, or &ldquo;Infrastructure&rdquo;..." aria-label="Quick search programmes">
-        <button type="submit" class="btn btn-gold">Search Programmes</button>
-      </form>
-
-      <div class="hero-stats">
-        <div class="stat-item"><strong>8</strong><span>Sample Programmes</span></div>
-        <div class="stat-item"><strong>3</strong><span>Core Domains</span></div>
-        <div class="stat-item"><strong>MYR</strong><span>Local Fee Breakdown</span></div>
-        <div class="stat-item"><strong>APEL</strong><span>A &amp; C Pathways</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Study Modes Quick Guide -->
-  <section id="guide" class="section">
-    <div class="container">
-      <div class="section-head">
-        <span class="step-tag">Orientation</span>
-        <h2>Study modes at a glance</h2>
-        <p>Understand UTM&rsquo;s three postgraduate study structures before filtering programmes.</p>
-      </div>
-
-      <div class="guide-grid">
-        <article class="guide-card">
-          <div class="guide-icon">CW</div>
-          <h3>Coursework</h3>
-          <p class="guide-meta">Min. 40 credits &bull; 1.5&ndash;4 years</p>
-          <p>Structured taught modules plus a Master&rsquo;s project. Ideal for working professionals; often available via <strong>Weekend</strong> or <strong>ODL</strong> delivery.</p>
-        </article>
-
-        <article class="guide-card">
-          <div class="guide-icon">MM</div>
-          <h3>Mixed Mode</h3>
-          <p class="guide-meta">21 coursework + 21 research credits</p>
-          <p>Balances taught technical courses with a substantial supervised research dissertation. Requires a research proposal at application.</p>
-        </article>
-
-        <article class="guide-card">
-          <div class="guide-icon">RS</div>
-          <h3>Research</h3>
-          <p class="guide-meta">Full thesis &bull; Supervisor-guided</p>
-          <p>Independent research leading to a Master&rsquo;s or Doctoral thesis and viva-voce examination. Best for R&amp;D, academia, and specialist careers.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Stage 2 & 3: Programme Finder -->
-  <section id="finder" class="section section-alt">
-    <div class="container">
-      <div class="section-head">
-        <span class="step-tag">Step 1</span>
-        <h2>Find &amp; shortlist programmes</h2>
-        <p>Filter across Computing, Engineering, and Management (AHIBS). Add up to 3 programmes to compare side by side.</p>
-      </div>
-
-      <div class="filter-panel">
-        <div class="filter-grid">
-          <div class="field field-search">
-            <label for="q">Keyword</label>
-            <input id="q" type="search" placeholder="Search title, faculty, or keyword...">
-          </div>
-
-          <div class="field">
-            <label for="f-group">Field</label>
-            <select id="f-group">
-              <option value="">All fields</option>
-              <option value="Computing">Computing</option>
-              <option value="Engineering">Engineering</option>
-              <option value="Management">Management</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="f-level">Study Level</label>
-            <select id="f-level">
-              <option value="">All levels</option>
-              <option value="Master">Master</option>
-              <option value="Doctoral">Doctoral</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="f-mode">Study Mode</label>
-            <select id="f-mode">
-              <option value="">All study modes</option>
-              <option value="Coursework">Coursework</option>
-              <option value="Mixed Mode">Mixed Mode</option>
-              <option value="Research">Research</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="f-del">Delivery</label>
-            <select id="f-del">
-              <option value="">All delivery</option>
-              <option value="Mainstream">Mainstream</option>
-              <option value="Weekend">Weekend</option>
-              <option value="ODL">ODL</option>
-            </select>
-          </div>
-
-          <div class="field field-action">
-            <button id="reset" type="button" class="btn btn-outline">Reset Filters</button>
-          </div>
-        </div>
-
-        <div class="filter-meta">
-          <p id="count" class="result-count" aria-live="polite">Loading programmes...</p>
-          <div id="active-chips" class="active-chips" aria-label="Active filters"></div>
-        </div>
-      </div>
-
-      <div id="results" class="cards-grid"></div>
-    </div>
-  </section>
-
-  <!-- Stage 4: Eligibility & Fee Checker -->
-  <section id="eligibility" class="section">
-    <div class="container">
-      <div class="section-head">
-        <span class="step-tag">Step 2</span>
-        <h2>Check eligibility &amp; MYR fees</h2>
-        <p>Branching logic for general Master&rsquo;s, Mixed Mode/Research, AHIBS MBA tiers, Doctoral, and APEL.A pathways.</p>
-      </div>
-
-      <div class="persona-bar">
-        <span class="persona-label">Quick-fill sample persona:</span>
-        <button type="button" class="persona-chip" data-persona="nurul">Nurul Aisyah (Computing &bull; CGPA 2.72)</button>
-        <button type="button" class="persona-chip" data-persona="ahmad">Ahmad Farhan (Engineering &bull; CGPA 2.45, 5 yrs)</button>
-        <button type="button" class="persona-chip" data-persona="priya">Priya Nair (Management &bull; CGPA 2.88, 6 yrs)</button>
-      </div>
-
-      <div class="panel-card">
-        <div class="form-grid">
-          <div class="field field-wide">
-            <label for="elig-prog">Target Programme</label>
-            <select id="elig-prog"></select>
-          </div>
-
-          <div class="field">
-            <label for="qual">Highest Qualification</label>
-            <select id="qual">
-              <option value="bachelor">Bachelor&rsquo;s degree</option>
-              <option value="diploma">STPM / Diploma</option>
-              <option value="master">Master&rsquo;s degree</option>
-            </select>
-          </div>
-
-          <div class="field" id="cgpa-wrap">
-            <label for="cgpa">CGPA (Bachelor&rsquo;s only)</label>
-            <input id="cgpa" type="number" step="0.01" min="0" max="4" placeholder="e.g. 2.75">
-          </div>
-
-          <div class="field">
-            <label for="work">Years of Work Experience</label>
-            <input id="work" type="number" min="0" max="50" placeholder="e.g. 3">
-          </div>
-
-          <div class="field">
-            <label for="age">Age</label>
-            <input id="age" type="number" min="18" max="90" placeholder="e.g. 28">
-          </div>
-        </div>
-
-        <div class="form-actions">
-          <button id="elig-btn" type="button" class="btn btn-primary">Check Eligibility &amp; Fees</button>
-        </div>
-
-        <div id="elig-out" class="result-box" aria-live="polite"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Stage 5: Pre-Application Checklist -->
-  <section id="checklist" class="section section-alt">
-    <div class="container">
-      <div class="section-head">
-        <span class="step-tag">Step 3</span>
-        <h2>Pre-application readiness checklist</h2>
-        <p>Required documents adapt automatically to your chosen programme before launching UTM SMARt.</p>
-      </div>
-
-      <div class="panel-card">
-        <div class="checklist-top">
-          <div class="field field-wide">
-            <label for="chk-prog">Select Programme to Prepare For</label>
-            <select id="chk-prog"></select>
-          </div>
-
-          <a class="mqr-link" href="https://www2.mqa.gov.my/mqr/" target="_blank" rel="noopener">
-            Verify MQR Accreditation &nearr;
+        <div class="header-cta-wrap">
+          <a href="#stage-eligibility" class="btn btn-gold btn-sm">
+            Check Eligibility
           </a>
         </div>
+      </div>
+    </header>
 
-        <div class="progress-wrap" aria-label="Checklist progress">
-          <div class="progress-header">
-            <span id="chk-progress-text">0 of 0 documents ready</span>
-            <span id="chk-progress-pct">0%</span>
+    <!-- Stage 1: Intake Announcement Bar -->
+    <div class="intake-bar" role="region" aria-label="Intake schedule announcement">
+      <div class="container intake-bar-inner">
+        <div class="intake-schedule-text">
+          <strong class="intake-highlight">February 2027 Mainstream Intake</strong>
+          <span class="sep" aria-hidden="true">·</span>
+          <span>Applications close <strong class="tabular-nums">31 Jan 2027</strong></span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span>ODL Intakes: February &amp; September</span>
+        </div>
+        <div class="intake-countdown tabular-nums" id="intake-countdown">
+          Calculating intake window…
+        </div>
+      </div>
+    </div>
+
+    <main id="main-content">
+      <!-- STAGE 1: DISCOVERY & ORIENTATION -->
+      <section class="section section-hero" id="stage-discovery">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <p class="eyebrow">Malaysian Postgraduate Admissions · Computing, Engineering &amp; AHIBS</p>
+              <h1 class="hero-title">
+                Find, compare, and verify your UTM postgraduate path in one place.
+              </h1>
+              <p class="hero-lead">
+                Search across Faculty of Computing, Faculty of AI, Engineering, MJIIT, and
+                Azman Hashim International Business School without jumping between separate pages.
+                Verify Weekend or 100% ODL delivery, CGPA/work tiers, and real MYR fees before launching UTM SMARt.
+              </p>
+              <div class="hero-actions">
+                <a href="#stage-search" class="btn btn-primary">Browse Programmes</a>
+                <a href="#stage-eligibility" class="btn btn-secondary">Verify CGPA &amp; Fees</a>
+              </div>
+            </div>
+
+            <!-- Quick-Test Personas -->
+            <aside class="persona-panel" aria-label="Quick-test applicant personas">
+              <div class="persona-panel-header">
+                <div>
+                  <h2 class="panel-heading">Test with a Malaysian Applicant Persona</h2>
+                  <p class="panel-subtext">
+                    Auto-fills search filters, eligibility profile, and document checklist.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  class="btn-link-muted"
+                  id="btn-clear-persona"
+                  hidden
+                >
+                  Clear Persona
+                </button>
+              </div>
+
+              <div class="persona-list" id="persona-buttons">
+                <button
+                  type="button"
+                  class="persona-card-btn"
+                  data-persona="nurul"
+                >
+                  <div class="persona-top">
+                    <span class="persona-name">Nurul Aisyah, 27</span>
+                    <span class="persona-domain">Computing</span>
+                  </div>
+                  <p class="persona-meta">
+                    Software Engineer (Selangor) · B.Sc. CS, CGPA 2.72 · 3 yrs exp
+                  </p>
+                  <p class="persona-goal">
+                    Goal: Flexible Weekend or 100% ODL IT Master's (MSc BIA vs. Master SE)
+                  </p>
+                </button>
+
+                <button
+                  type="button"
+                  class="persona-card-btn"
+                  data-persona="ahmad"
+                >
+                  <div class="persona-top">
+                    <span class="persona-name">Ahmad Farhan, 29</span>
+                    <span class="persona-domain">Engineering</span>
+                  </div>
+                  <p class="persona-meta">
+                    Civil / Project Engineer (JB) · B.Eng. Civil, CGPA 2.45 · 5 yrs exp
+                  </p>
+                  <p class="persona-goal">
+                    Goal: Verify CGPA &lt; 2.50 + 5 yrs offset, Mixed Mode &amp; viva fees
+                  </p>
+                </button>
+
+                <button
+                  type="button"
+                  class="persona-card-btn"
+                  data-persona="priya"
+                >
+                  <div class="persona-top">
+                    <span class="persona-name">Priya Nair, 34</span>
+                    <span class="persona-domain">Management</span>
+                  </div>
+                  <p class="persona-meta">
+                    Operations Manager (KL) · Bachelor's, CGPA 2.88 · 6+ yrs exp
+                  </p>
+                  <p class="persona-goal">
+                    Goal: AHIBS MBA (Weekend / ODL), MBSA1303, APEL.A &amp; APEL.C (30%)
+                  </p>
+                </button>
+              </div>
+
+              <div class="active-persona-banner" id="active-persona-banner" hidden></div>
+            </aside>
           </div>
-          <div class="progress-track">
-            <div id="chk-progress-bar" class="progress-fill"></div>
+
+          <!-- Visual Study Mode Quick Guide -->
+          <div class="study-guide-block" aria-labelledby="study-guide-heading">
+            <div class="section-header-inline">
+              <div>
+                <h2 class="section-title-sm" id="study-guide-heading">
+                  Study Mode Quick Guide
+                </h2>
+                <p class="section-subtitle-sm">
+                  Compare credit structure before filtering—click any mode to filter programmes below.
+                </p>
+              </div>
+              <span class="guide-hint">Click a mode to filter</span>
+            </div>
+
+            <div class="study-mode-grid">
+              <button
+                type="button"
+                class="study-mode-card"
+                data-filter-mode="Coursework"
+              >
+                <div class="mode-card-head">
+                  <span class="mode-title">Coursework</span>
+                  <span class="mode-credits tabular-nums">Min. 40 Credits</span>
+                </div>
+                <div class="credit-bar" aria-hidden="true">
+                  <span class="credit-fill-coursework" style="width: 100%"></span>
+                </div>
+                <p class="mode-legend tabular-nums">100% Taught Modules + Master's Project</p>
+                <p class="mode-desc">
+                  Structured timetable with Weekend Classes &amp; 100% ODL options. Ideal for working professionals avoiding career interruption.
+                </p>
+              </button>
+
+              <button
+                type="button"
+                class="study-mode-card"
+                data-filter-mode="Mixed Mode"
+              >
+                <div class="mode-card-head">
+                  <span class="mode-title">Mixed Mode</span>
+                  <span class="mode-credits tabular-nums">21 + 21 Credits</span>
+                </div>
+                <div class="credit-bar" aria-hidden="true">
+                  <span class="credit-fill-coursework" style="width: 50%"></span>
+                  <span class="credit-fill-research" style="width: 50%"></span>
+                </div>
+                <p class="mode-legend tabular-nums">50% Coursework (21 cr) · 50% Research (21 cr)</p>
+                <p class="mode-desc">
+                  Combines core taught subjects with a formal dissertation. Requires a research proposal, supervisor, and Master's Viva-Voce.
+                </p>
+              </button>
+
+              <button
+                type="button"
+                class="study-mode-card"
+                data-filter-mode="Research"
+              >
+                <div class="mode-card-head">
+                  <span class="mode-title">Research</span>
+                  <span class="mode-credits tabular-nums">Full Thesis</span>
+                </div>
+                <div class="credit-bar" aria-hidden="true">
+                  <span class="credit-fill-research" style="width: 100%"></span>
+                </div>
+                <p class="mode-legend tabular-nums">Independent Thesis + Audit Seminar + Viva-Voce</p>
+                <p class="mode-desc">
+                  MPhil, EngD, and PhD pathways under faculty supervision. Requires research proposal, supervisor match, and viva examination.
+                </p>
+              </button>
+            </div>
           </div>
         </div>
+      </section>
 
-        <ul id="chk-list" class="chk-list"></ul>
+      <!-- STAGE 2: SEARCH & FILTERING -->
+      <section class="section section-surface" id="stage-search">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker">Stage 02 · Cross-Faculty Catalogue</p>
+            <h2 class="section-title">Search &amp; Filter Programmes</h2>
+            <p class="section-subtitle">
+              Isolate Weekend Classes, 100% ODL, or cross-disciplinary degrees across Computing, Engineering, MJIIT, and AHIBS.
+            </p>
+          </div>
 
-        <div class="form-actions">
-          <button id="chk-go" type="button" class="btn btn-primary">Validate &amp; Continue to UTM SMARt</button>
+          <div class="finder-layout">
+            <!-- Multi-Facet Filter Sidebar -->
+            <aside class="filter-sidebar" aria-label="Programme filters">
+              <div class="filter-sidebar-header">
+                <h3 class="filter-heading">Filter Criteria</h3>
+                <button type="button" class="btn-reset" id="btn-reset-filters">
+                  Reset All
+                </button>
+              </div>
+
+              <div class="filter-group">
+                <label class="filter-label" for="search-input">Keyword Search</label>
+                <div class="search-input-wrap">
+                  <input
+                    type="search"
+                    id="search-input"
+                    class="input-control"
+                    placeholder="e.g. Software, Infrastructure, MBA, AI"
+                    autocomplete="off"
+                  />
+                </div>
+              </div>
+
+              <fieldset class="filter-group">
+                <legend class="filter-label">Faculty / School</legend>
+                <div class="checkbox-stack" id="filter-faculty">
+                  <label class="check-row">
+                    <input type="checkbox" value="FC" />
+                    <span>Faculty of Computing (FC)</span>
+                  </label>
+                  <label class="check-row">
+                    <input type="checkbox" value="FAI" />
+                    <span>Faculty of Artificial Intelligence (FAI)</span>
+                  </label>
+                  <label class="check-row">
+                    <input type="checkbox" value="Engineering" />
+                    <span>Engineering (Civil / Mechanical)</span>
+                  </label>
+                  <label class="check-row">
+                    <input type="checkbox" value="MJIIT" />
+                    <span>MJIIT</span>
+                  </label>
+                  <label class="check-row">
+                    <input type="checkbox" value="AHIBS" />
+                    <span>AHIBS (Management &amp; MBA)</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="filter-group">
+                <legend class="filter-label">Study Level</legend>
+                <div class="segmented-group" id="filter-level" role="radiogroup" aria-label="Study Level">
+                  <button type="button" class="seg-btn active" data-level="all">All</button>
+                  <button type="button" class="seg-btn" data-level="Master's">Master's</button>
+                  <button type="button" class="seg-btn" data-level="Doctoral">Doctoral</button>
+                </div>
+              </fieldset>
+
+              <fieldset class="filter-group">
+                <legend class="filter-label">Study Mode</legend>
+                <div class="segmented-group segmented-wrap" id="filter-mode" role="radiogroup" aria-label="Study Mode">
+                  <button type="button" class="seg-btn active" data-mode="all">All</button>
+                  <button type="button" class="seg-btn" data-mode="Coursework">Coursework</button>
+                  <button type="button" class="seg-btn" data-mode="Mixed Mode">Mixed Mode</button>
+                  <button type="button" class="seg-btn" data-mode="Research">Research</button>
+                </div>
+              </fieldset>
+
+              <fieldset class="filter-group">
+                <legend class="filter-label">Delivery Format</legend>
+                <div class="checkbox-stack" id="filter-delivery">
+                  <label class="check-row">
+                    <input type="checkbox" value="Mainstream" />
+                    <span>Mainstream (Weekday / Campus)</span>
+                  </label>
+                  <label class="check-row">
+                    <input type="checkbox" value="Weekend" />
+                    <span>Weekend Classes</span>
+                  </label>
+                  <label class="check-row">
+                    <input type="checkbox" value="ODL" />
+                    <span>100% Open &amp; Distance Learning (ODL)</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="filter-group filter-group-last">
+                <label class="check-row">
+                  <input type="checkbox" id="filter-apel" />
+                  <span>APEL.A Pathway Available (Age 30+)</span>
+                </label>
+              </div>
+            </aside>
+
+            <!-- Results Area -->
+            <div class="results-column">
+              <div class="results-toolbar">
+                <div class="results-count-wrap">
+                  <p class="results-count tabular-nums" id="results-count">
+                    Loading programmes…
+                  </p>
+                </div>
+                <div class="results-sort-wrap">
+                  <label for="sort-select" class="sort-label">Sort by</label>
+                  <select id="sort-select" class="select-control select-sm">
+                    <option value="default">Recommended</option>
+                    <option value="fee-asc">Tuition: Low to High</option>
+                    <option value="fee-desc">Tuition: High to Low</option>
+                    <option value="title-asc">Title (A–Z)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="active-chips" id="active-chips" aria-live="polite"></div>
+
+              <div class="programme-grid" id="programme-grid">
+                <!-- Populated dynamically from programmes.json -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 3: EVALUATION & COMPARISON -->
+      <section class="section" id="stage-compare">
+        <div class="container">
+          <div class="section-header section-header-row">
+            <div>
+              <p class="section-kicker">Stage 03 · Side-by-Side Evaluation</p>
+              <h2 class="section-title">Programme Comparison Matrix</h2>
+              <p class="section-subtitle">
+                Shortlist up to 3 programmes across Computing, Engineering, and AHIBS to compare credits, delivery schedules, MYR fees, and entry rules on one screen.
+              </p>
+            </div>
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm"
+              id="btn-clear-compare"
+              hidden
+            >
+              Clear Shortlist
+            </button>
+          </div>
+
+          <div class="compare-empty-state" id="compare-empty">
+            <p class="empty-title">No programmes shortlisted yet</p>
+            <p class="empty-text">
+              Click <strong>+ Compare</strong> on any programme card above to inspect up to 3 programmes side-by-side here.
+            </p>
+            <a href="#stage-search" class="btn btn-secondary btn-sm">Return to Course List</a>
+          </div>
+
+          <div class="compare-table-scroll" id="compare-table-wrapper" hidden>
+            <table class="compare-table" id="compare-table">
+              <!-- Populated dynamically by app.js -->
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 4: ELIGIBILITY & FEES -->
+      <section class="section section-surface" id="stage-eligibility">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker">Stage 04 · Entry Rules &amp; Total MYR Cost</p>
+            <h2 class="section-title">Smart Eligibility &amp; Malaysian Fee Checker</h2>
+            <p class="section-subtitle">
+              Evaluates General Coursework, Mixed Mode / Research, tiered AHIBS MBA rules, Doctoral entry, and APEL.A / APEL.C pathways alongside transparent MYR tuition, convocation, and viva-voce fees.
+            </p>
+          </div>
+
+          <div class="eligibility-grid">
+            <!-- Checker Inputs -->
+            <form class="checker-card" id="eligibility-form" novalidate>
+              <h3 class="card-section-heading">Your Academic &amp; Work Profile</h3>
+
+              <div class="form-field">
+                <label class="field-label" for="elig-programme">Target UTM Programme</label>
+                <select id="elig-programme" class="select-control">
+                  <!-- Populated from programmes.json -->
+                </select>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label class="field-label" for="elig-qual">Highest Qualification</label>
+                  <select id="elig-qual" class="select-control">
+                    <option value="bachelor">Bachelor's Degree</option>
+                    <option value="master">Master's Degree</option>
+                    <option value="stpm_diploma">STPM / Diploma (APEL.A Route)</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label class="field-label" for="elig-delivery">Preferred Delivery</label>
+                  <select id="elig-delivery" class="select-control">
+                    <option value="Mainstream">Mainstream</option>
+                    <option value="Weekend">Weekend Classes</option>
+                    <option value="ODL">100% ODL</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <div class="label-with-value">
+                  <label class="field-label" for="elig-cgpa">CGPA (on 4.00 scale)</label>
+                  <span class="field-value-readout tabular-nums" id="cgpa-readout">2.72</span>
+                </div>
+                <div class="cgpa-input-row">
+                  <input
+                    type="range"
+                    id="elig-cgpa-range"
+                    min="1.50"
+                    max="4.00"
+                    step="0.01"
+                    value="2.72"
+                    aria-label="CGPA slider"
+                  />
+                  <input
+                    type="number"
+                    id="elig-cgpa"
+                    class="input-control input-narrow tabular-nums"
+                    min="0"
+                    max="4"
+                    step="0.01"
+                    value="2.72"
+                  />
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label class="field-label" for="elig-exp">Related Work Experience (Years)</label>
+                  <input
+                    type="number"
+                    id="elig-exp"
+                    class="input-control tabular-nums"
+                    min="0"
+                    max="40"
+                    step="1"
+                    value="3"
+                  />
+                </div>
+
+                <div class="form-field">
+                  <label class="field-label" for="elig-age">Current Age (Years)</label>
+                  <input
+                    type="number"
+                    id="elig-age"
+                    class="input-control tabular-nums"
+                    min="18"
+                    max="75"
+                    step="1"
+                    value="27"
+                  />
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label class="field-label" for="elig-bg">Undergraduate / Prior Field</label>
+                <select id="elig-bg" class="select-control">
+                  <option value="computing">Computing / IT / Data Science</option>
+                  <option value="engineering">Engineering / Built Environment</option>
+                  <option value="business">Business / Management / Accounting</option>
+                  <option value="other">Other Non-Business / Science / Arts</option>
+                </select>
+              </div>
+            </form>
+
+            <!-- Results & Fee Card -->
+            <div class="checker-output-stack">
+              <div class="result-panel" id="eligibility-result" aria-live="polite">
+                <!-- Dynamically populated -->
+              </div>
+
+              <div class="fee-panel" id="fee-breakdown">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 5: APPLICATION INITIATION -->
+      <section class="section" id="stage-apply">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker">Stage 05 · Pre-Application Readiness</p>
+            <h2 class="section-title">Adaptive Document Checklist &amp; UTM SMARt Launch</h2>
+            <p class="section-subtitle">
+              Confirm MQR accreditation and verify every required Malaysian document—automatically tailored to your selected study mode and background—before entering UTM SMARt.
+            </p>
+          </div>
+
+          <div class="apply-grid">
+            <div class="checklist-card">
+              <div class="checklist-top">
+                <div>
+                  <label class="field-label" for="apply-programme-select">
+                    Checklist Configured For
+                  </label>
+                  <select id="apply-programme-select" class="select-control">
+                    <!-- Synced with eligibility target -->
+                  </select>
+                </div>
+                <div class="checklist-progress-box">
+                  <span class="progress-text tabular-nums" id="checklist-progress">0 / 0 Ready</span>
+                  <div class="progress-track" aria-hidden="true">
+                    <div class="progress-fill" id="checklist-progress-fill" style="width: 0%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="checklist-context-note" id="checklist-context-note"></div>
+
+              <ul class="checklist-list" id="checklist-items">
+                <!-- Populated dynamically -->
+              </ul>
+
+              <div
+                class="validation-feedback"
+                id="checklist-validation"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></div>
+
+              <div class="checklist-actions">
+                <button type="button" class="btn btn-primary" id="btn-validate-apply">
+                  Validate Readiness &amp; Proceed to UTM SMARt
+                </button>
+                <a
+                  href="https://admission.utm.my/malaysian-postgraduate-study/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary"
+                >
+                  Open UTM Admission Portal
+                </a>
+              </div>
+            </div>
+
+            <aside class="mqr-aside">
+              <div class="mqr-card" id="mqr-panel">
+                <h3 class="card-section-heading">MQA / MQR Accreditation Check</h3>
+                <p class="mqr-desc">
+                  All listed UTM postgraduate programmes carry Malaysian Qualifications Agency (MQA) recognition. Verify the exact accreditation reference before submitting on UTM SMARt.
+                </p>
+                <dl class="mqr-dl" id="mqr-details">
+                  <!-- Populated dynamically -->
+                </dl>
+                <a
+                  href="https://www2.mqa.gov.my/mqr/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary btn-full"
+                >
+                  Verify Code on MQR Portal
+                </a>
+              </div>
+
+              <div class="tips-card">
+                <h3 class="card-section-heading">Before You Launch UTM SMARt</h3>
+                <ul class="tips-list">
+                  <li>Combine multi-page academic transcripts into a single legible PDF under 5 MB.</li>
+                  <li>For CGPA &lt; 2.50 or Tier 2/3 MBA applications, attach signed employer confirmation letters stating dates and roles.</li>
+                  <li>Mixed Mode &amp; Research candidates should contact a prospective faculty supervisor before final submission.</li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sticky Bottom Comparison Tray -->
+    <div
+      class="compare-tray"
+      id="compare-tray"
+      role="region"
+      aria-label="Comparison shortlist tray"
+      hidden
+    >
+      <div class="container compare-tray-inner">
+        <div class="tray-items" id="tray-items"></div>
+        <div class="tray-actions">
+          <a href="#stage-compare" class="btn btn-gold btn-sm">Compare Now</a>
+          <button type="button" class="btn-tray-clear" id="btn-tray-clear">Clear</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Programme Detail Modal -->
+    <div
+      class="modal-backdrop"
+      id="programme-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      hidden
+    >
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div>
+            <p class="modal-kicker" id="modal-kicker"></p>
+            <h2 class="modal-title" id="modal-title"></h2>
+          </div>
+          <button
+            type="button"
+            class="modal-close"
+            id="modal-close"
+            aria-label="Close programme details"
+          >
+            &times;
+          </button>
         </div>
 
-        <div id="chk-out" class="result-box" aria-live="polite"></div>
+        <div class="modal-tabs" role="tablist" aria-label="Programme details tabs">
+          <button
+            type="button"
+            class="modal-tab active"
+            role="tab"
+            aria-selected="true"
+            data-modal-tab="curriculum"
+          >
+            Curriculum &amp; Electives
+          </button>
+          <button
+            type="button"
+            class="modal-tab"
+            role="tab"
+            aria-selected="false"
+            data-modal-tab="entry"
+          >
+            Entry &amp; APEL
+          </button>
+          <button
+            type="button"
+            class="modal-tab"
+            role="tab"
+            aria-selected="false"
+            data-modal-tab="fees"
+          >
+            Fees &amp; MQR
+          </button>
+        </div>
+
+        <div class="modal-body" id="modal-body">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="modal-btn-compare">
+            + Compare
+          </button>
+          <button type="button" class="btn btn-primary" id="modal-btn-check">
+            Check Eligibility &amp; Fees
+          </button>
+        </div>
       </div>
     </div>
-  </section>
 
-  <!-- Floating Comparison Tray -->
-  <div id="tray" class="compare-tray" role="region" aria-label="Programme comparison tray">
-    <div class="container tray-inner">
-      <div class="tray-left">
-        <span id="tray-count" class="tray-count">0 selected (max 3)</span>
-        <div id="tray-pills" class="tray-pills"></div>
+    <!-- Toast Notifications -->
+    <div class="toast-region" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <p class="footer-brand">UTM Postgraduate Course Finder</p>
+          <p class="footer-note">
+            SECV2223 Web Programming Prototype · Sample dataset &amp; Malaysian MYR fees based on published UTM Admission &amp; AHIBS references. Official UTM logo sourced from Universiti Teknologi Malaysia (<a href="https://utm.my" target="_blank" rel="noopener noreferrer">utm.my</a>). Personas shown are fictional.
+          </p>
+        </div>
+        <div class="footer-links">
+          <a href="https://utm.my" target="_blank" rel="noopener noreferrer">UTM Official</a>
+          <a href="https://admission.utm.my/malaysian-postgraduate-study/" target="_blank" rel="noopener noreferrer">UTM Admission</a>
+          <a href="https://admission.utm.my/fees-pg-malaysian/" target="_blank" rel="noopener noreferrer">Malaysian Fees</a>
+          <a href="https://admission.utm.my/postgraduate-entry-requirements/" target="_blank" rel="noopener noreferrer">Entry Requirements</a>
+          <a href="https://business.utm.my/programs/mba-latest/" target="_blank" rel="noopener noreferrer">AHIBS MBA</a>
+        </div>
       </div>
-      <div class="tray-actions">
-        <button id="clear-cmp" type="button" class="btn btn-ghost">Clear</button>
-        <button id="open-cmp" type="button" class="btn btn-primary">Compare Programmes</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Programme Detail Modal -->
-  <dialog id="detail-dlg" class="modal" aria-labelledby="detail-title">
-    <div class="modal-header">
-      <div>
-        <span id="detail-faculty" class="modal-eyebrow"></span>
-        <h3 id="detail-title"></h3>
-      </div>
-      <button id="close-detail" type="button" class="icon-close" aria-label="Close details">&times;</button>
-    </div>
-    <div id="detail-body" class="modal-body"></div>
-    <div class="modal-footer">
-      <button id="detail-elig" type="button" class="btn btn-outline">Check Eligibility</button>
-      <button id="detail-chk" type="button" class="btn btn-primary">Open Checklist</button>
-    </div>
-  </dialog>
-
-  <!-- Comparison Modal -->
-  <dialog id="dlg" class="modal modal-wide" aria-labelledby="cmp-title">
-    <div class="modal-header">
-      <div>
-        <span class="modal-eyebrow">Side-by-Side Comparison</span>
-        <h3 id="cmp-title">Compare Selected Programmes</h3>
-      </div>
-      <button id="close-cmp" type="button" class="icon-close" aria-label="Close comparison">&times;</button>
-    </div>
-    <div id="cmp-table" class="modal-body table-wrap"></div>
-  </dialog>
-
-  <!-- Toast Notification -->
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container">
-      <p><strong>UTM Postgraduate Course Finder</strong> &mdash; Student Front-End Prototype (SECV 1223 / SECV 2223 Web Programming).</p>
-      <p class="footer-note">Sample data based on published UTM Admission &amp; AHIBS information. Always verify official fees and entry requirements on <a href="https://admission.utm.my/" target="_blank" rel="noopener">admission.utm.my</a>.</p>
-    </div>
-  </footer>
-
-  <script src="/utm-postgraduate-course-finder/js/app.js"></script>
-</body>
+    </footer>
+  </body>
 </html>
